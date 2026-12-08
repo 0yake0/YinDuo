@@ -1,0 +1,6 @@
+{ "id": "lagoon", "name": "白沙浅滩",
+  "waterTint": [0.70, 0.93, 0.92], "deepColor": [0.05, 0.30, 0.36],
+  "skyTop": [0.80, 0.90, 0.96], "skyBottom": [0.20, 0.40, 0.48],
+  "lightColor": [1.0, 0.98, 0.92],
+  "refraction": 16, "caustics": 0.34, "causticScale": 150, "brightness": 0.95,
+  "defaultFish": ["kohaku", "ogon", "showa", "shusui"] }

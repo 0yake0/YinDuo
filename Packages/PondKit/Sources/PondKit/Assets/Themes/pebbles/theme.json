@@ -1,0 +1,5 @@
+{ "id": "pebbles", "name": "山涧卵石",
+  "waterTint": [0.84, 0.95, 0.94], "deepColor": [0.04, 0.13, 0.15],
+  "skyTop": [0.70, 0.80, 0.86], "skyBottom": [0.10, 0.17, 0.21],
+  "refraction": 16, "caustics": 0.6, "causticScale": 95, "brightness": 1.0,
+  "defaultFish": ["kohaku", "ogon", "showa", "shusui"] }

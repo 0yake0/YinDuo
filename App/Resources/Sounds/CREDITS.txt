@@ -1,0 +1,39 @@
+鱼池水声素材（全部 Freesound，CC0 / 公有领域，无需署名；这里留档备查，作者与 ID 逐条核对过 freesound.org 页面）
+处理：scripts/make-pond-sfx-assets.py（44.1k 单声道 .caf，去首尾静音、尾部淡出、响度统一；入水/点水约 -20 LUFS，吃字 -22，划水 -24，环境底声 -22）
+设置 → 鱼池 →「水声」里每个槽位的全部候选声音都在这里；资源名 = pond_<槽位>_<选项id>[_变体]，选项中文名见 App/PondSFXCore.swift 的 PondSFXSlot。
+
+入水（字落水 pond_splash_<id>_hi/mid/lo/xl，字越大越低）
+  synth  合成·叮咚扑通   第一版（a92f714）的程序合成，无外部素材，scripts/pond-sfx-synth.swift
+  a1  Freesound 682165_3  HenKonen   「Pebbles into a pond.wav」  石子落池塘
+  a2  Freesound 682165_2  HenKonen   同上第二段                    石子落池塘（二）
+  a3  Freesound 443380_0  kylecutsfilms 「Fish Splashing Pond.wav」 鱼拍水
+  a4  Freesound 443380_2  kylecutsfilms 同上第二段                   鱼拍水（二）
+  a5  Freesound 234528    Felfa      「waterdrop.wav」             单滴水滴（默认）
+  a6  Freesound 386429    giddster   「Water + pebble」            小石子落水
+点水（手指点一下 pond_touch_<id>_a/b/c，0 / +1.5 / -1.5 半音）
+  synth  合成·啵         第一版程序合成
+  b1  Freesound 273870    beskhu     「water drop 1.aif」          脆滴
+  b2  Freesound 257349_0  arseniiv   「small water drops」         小水珠
+  b3  Freesound 257349_2  arseniiv   同上第三段                    小水珠（二）（默认）
+  b4  Freesound 96125     BMacZero   「Bubbles_Single2.wav」       单气泡
+  b5  Freesound 395556_1  Kinoton    「Single Water Bubbles」      水下冒泡
+  b6  Freesound 470082_2  Sheyvan    「Watersplish」               撩水
+鱼吃字（pond_eat_*）
+  blip    合成·轻啵       第一版程序合成
+  follow  跟随入水（默认）  入水所选声音 +5/+7 半音、截短 ≤0.45s（pond_eat_<入水id>_a/b）
+  b1–b6   直接用上面点水素材（pond_touch_<id>_b / _a 轮换）
+划水（手指划 pond_swish_<id>，3 秒无缝循环，首尾交叉淡化；E3/E4 素材太短，正放+倒放拼长）
+  synth  合成·流水       第一版程序合成
+  e1  Freesound 154648    crcavol    「Water_Swish.aif」           水里划一下
+  e2  Freesound 86225     nmscher    「Bathtub_water-gentle-swish.aif」 浴缸轻划
+  e3  Freesound 321489    dslrguide  「Water Swish」               短促一划
+  e4  Freesound 316598    EpicWizard 「Water_Paddle_soft_023.wav」 轻划桨
+  e5  Freesound 783806    roisin.gleeson 「Gentle_water_movements_MONO_v01」 水面轻晃
+  e6  Freesound 431627    Daen23     「Water, Gentle Movement.wav」 水面轻动（默认）
+  e7  Freesound 461219    15GPanskaSupsakPatrik 「09_Swirling_Water.wav」 手搅漩涡
+  e8  Freesound 842166    AardsReal  「Stirring Water Free」       搅水
+环境底声（可选，默认关 pond_amb_<id>，20 秒无缝循环，-22 LUFS）
+  c  Freesound 573805     hollandm   「Singing Bowl, long without reverb」 颂钵·冥想
+  d  Freesound 727070     fudgealtoid 「Tiny Brook Relaxing Experience Meditation」 小溪
+
+重新生成：python3 scripts/make-pond-sfx-assets.py --src <素材目录>（目录里放上面列出的 Freesound 原始文件）

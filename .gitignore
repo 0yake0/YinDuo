@@ -1,0 +1,10 @@
+build/
+.build/
+*.xcodeproj/xcuserdata/
+.swiftpm/
+DerivedData/
+# Xcode 工程由 project.yml 生成（xcodegen），不入库
+YinDuo.xcodeproj/
+
+# 汽水音效内核不随开源源码发布（可选依赖，缺少时汽水音效自动关闭）
+Packages/QishuiTuner/

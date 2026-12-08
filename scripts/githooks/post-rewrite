@@ -1,0 +1,6 @@
+#!/bin/bash
+# 切分支 / 合并 / 变基后自动重新生成 YinDuo.xcodeproj（工程文件不入库）。
+cd "$(git rev-parse --show-toplevel)" || exit 0
+[ -f project.yml ] || exit 0
+command -v xcodegen >/dev/null || { echo "提示：没装 xcodegen，跑 brew install xcodegen 后执行 scripts/gen-project.sh"; exit 0; }
+scripts/gen-project.sh -q >/dev/null 2>&1 && echo "已重新生成 YinDuo.xcodeproj" || echo "xcodegen generate 失败，请手动运行"
