@@ -6,7 +6,7 @@ import SwiftUI
 struct YinDuoApp: App {
     init() { AppFonts.register(); AggDebug.bootstrap() }
     var body: some Scene {
-        WindowGroup { YinDuoRoot().preferredColorScheme(.dark).statusBarHidden().persistentSystemOverlays(.hidden).defersSystemGestures(on: .bottom) }
+        WindowGroup { ImmersiveRoot().preferredColorScheme(.dark).statusBarHidden().persistentSystemOverlays(.hidden).defersSystemGestures(on: .bottom) }
     }
 }
 
