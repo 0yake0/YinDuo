@@ -63,7 +63,9 @@ enum FishMaterial {
         let win = max(8, W * 16 / 100)
         let env0 = slideMax(slideMin(hw, win), win)
         // 3. 尾柄：后 45% 里半宽最细的那一列；往后（尾鳍）全算鳍，往前按开运算后的轮廓
-        let headRight = hr ?? ((0..<W / 2).reduce(Float(0)) { $0 + hw[$1] } < (W / 2..<W).reduce(Float(0)) { $0 + hw[$1] })
+        let leftSum: Float = (0..<W / 2).reduce(Float(0)) { sum, x in sum + hw[x] }
+        let rightSum: Float = (W / 2..<W).reduce(Float(0)) { sum, x in sum + hw[x] }
+        let headRight: Bool = hr ?? (leftSum < rightSum)
         let lo = W * 5 / 100, hi = W * 45 / 100
         var xp = headRight ? lo : W - 1 - lo
         var best = Float.greatestFiniteMagnitude
