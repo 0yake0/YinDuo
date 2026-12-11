@@ -120,9 +120,6 @@ struct AggSettingsPage: View {
                     divider
                     row(.lyrics)
                 }
-                group("鱼池") {
-                    row(.pond)
-                }
                 group("账号") {
                     action(symbol: "globe", tint: Color(red: 0.2, green: 0.55, blue: 0.95), title: "浏览器登录",
                            sub: "电脑浏览器输入地址，扫码登录各平台", value: "\(loggedCount)/5 已登录", id: "settings.lanLogin") {
@@ -131,16 +128,6 @@ struct AggSettingsPage: View {
                 }
                 group("帮助与反馈") {
                     row(.notices, badge: notices.unread, value: notices.items.isEmpty ? "暂无" : nil)
-                    divider
-                    action(symbol: "exclamationmark.bubble.fill", tint: Color(red: 0.95, green: 0.3, blue: 0.3), title: "问题反馈",
-                           sub: "自动带上机型和操作日志", id: "settings.feedback") { SettingsNav.shared.feedback = .new }
-                    divider
-                    action(symbol: "tray.full.fill", tint: Color(red: 0.35, green: 0.45, blue: 0.95), title: "我的反馈",
-                           sub: "看处理进度和开发者回复", value: feedback.records.isEmpty ? nil : "\(feedback.records.count) 条",
-                           badge: feedback.unreadCount, id: "settings.myFeedback") { SettingsNav.shared.feedback = .mine }
-                    divider
-                    action(symbol: "play.rectangle.fill", tint: Color(red: 0.14, green: 0.14, blue: 0.16), title: "抖音看教程",
-                           sub: "关注「\(YinDuoAbout.douyinName)」，新功能先在这里讲", id: "settings.douyin") { YinDuoAbout.openDouyin() }
                     divider
                     row(.about, badge: update.hasUpdate ? 1 : 0, value: update.hasUpdate ? "有新版" : "v\(YinDuoAbout.version)")
                 }
