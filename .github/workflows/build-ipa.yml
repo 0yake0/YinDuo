@@ -23,6 +23,15 @@ jobs:
           echo "=== available Xcode ==="
           ls -d /Applications/Xcode*.app 2>/dev/null || true
 
+      - name: Select Xcode 26 (Liquid Glass needs iOS 26 SDK)
+        run: |
+          set -euo pipefail
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          echo "selecting $XC"
+          test -n "$XC" || { echo "Xcode 26 not found"; exit 1; }
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+
       - name: Install XcodeGen
         run: |
           brew install xcodegen
@@ -35,6 +44,7 @@ jobs:
 
       - name: Archive (unsigned)
         run: |
+          set -o pipefail
           mkdir -p build
           xcodebuild \
             -project YinDuo.xcodeproj \
