@@ -56,6 +56,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
+            OTHER_SWIFT_FLAGS="-D YD_NO_IOS27_API" \
             clean archive 2>&1 | tee build/archive.log
           test -d "$PWD/build/YinDuo.xcarchive" || { echo "archive missing"; exit 1; }
 
